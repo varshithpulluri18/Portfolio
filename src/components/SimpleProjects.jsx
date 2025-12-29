@@ -38,16 +38,16 @@ const SimpleProjects = ({ theme }) => {
       description: "Full-stack team workspace with Kanban boards, secure JWT authentication, and glassmorphism UI. Built for multiple teams with invite-code joins and streamlined task management.",
       image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=250&fit=crop&auto=format&q=80",
       technologies: ["React", "Node.js", "Express", "MongoDB", "JWT", "Tailwind CSS"],
-      github: "https://github.com/varshithpulluri/taskflow",
-      live: "https://taskflow-demo.com"
+      github: "https://github.com/krishna684/FS25_web_dev_final_project.git",
+      live: null
     },
     {
       title: "Crosswalk Paint Assessment",
       description: "Computer vision system using OpenCV and Python to analyze crosswalk paint condition. Automated repaint decision-making with objective metrics for paint coverage and visibility.",
       image: "/man-crossing-street.jpg",
       technologies: ["Python", "OpenCV", "NumPy", "Computer Vision"],
-      github: "https://github.com/varshithpulluri/crosswalk-assessment",
-      live: "https://crosswalk-assessment.com"
+      github: "https://github.com/varshithpulluri18/Crosswalk-Paint-Assessment.git",
+      live: null
     },
     {
       title: "iFINANCE Web Application",
@@ -62,8 +62,8 @@ const SimpleProjects = ({ theme }) => {
       description: "Normalized MySQL database system for hospital management with Python interface. Features appointment scheduling, prescription management, and administrative reporting.",
       image: "/clinical.jpeg",
       technologies: ["Python", "MySQL", "mysql-connector"],
-      github: "https://github.com/varshithpulluri/clinic-database",
-      live: "https://clinic-db-demo.com"
+      github: "https://github.com/varshithpulluri18/Clinic_DB_Project.git",
+      live: null
     }
   ]
 
@@ -273,35 +273,37 @@ const SimpleProjects = ({ theme }) => {
                   >
                     <span>📂</span> GitHub
                   </a>
-                  <a 
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      padding: '0.75rem 1.5rem',
-                      background: 'linear-gradient(135deg, #667eea, #764ba2)',
-                      color: 'white',
-                      textDecoration: 'none',
-                      borderRadius: '12px',
-                      fontSize: '0.9rem',
-                      fontWeight: '600',
-                      transition: 'all 0.3s ease',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.5rem',
-                      boxShadow: '0 4px 15px rgba(102, 126, 234, 0.3)'
-                    }}
-                    onMouseOver={(e) => {
-                      e.target.style.transform = 'translateY(-2px) scale(1.02)'
-                      e.target.style.boxShadow = '0 8px 25px rgba(102, 126, 234, 0.4)'
-                    }}
-                    onMouseOut={(e) => {
-                      e.target.style.transform = 'translateY(0) scale(1)'
-                      e.target.style.boxShadow = '0 4px 15px rgba(102, 126, 234, 0.3)'
-                    }}
-                  >
-                    <span>🚀</span> Live Demo
-                  </a>
+                  {project.live && (
+                    <a 
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        padding: '0.75rem 1.5rem',
+                        background: 'linear-gradient(135deg, #667eea, #764ba2)',
+                        color: 'white',
+                        textDecoration: 'none',
+                        borderRadius: '12px',
+                        fontSize: '0.9rem',
+                        fontWeight: '600',
+                        transition: 'all 0.3s ease',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.5rem',
+                        boxShadow: '0 4px 15px rgba(102, 126, 234, 0.3)'
+                      }}
+                      onMouseOver={(e) => {
+                        e.target.style.transform = 'translateY(-2px) scale(1.02)'
+                        e.target.style.boxShadow = '0 8px 25px rgba(102, 126, 234, 0.4)'
+                      }}
+                      onMouseOut={(e) => {
+                        e.target.style.transform = 'translateY(0) scale(1)'
+                        e.target.style.boxShadow = '0 4px 15px rgba(102, 126, 234, 0.3)'
+                      }}
+                    >
+                      <span>🚀</span> Live Demo
+                    </a>
+                  )}
                 </div>
               </div>
             </div>

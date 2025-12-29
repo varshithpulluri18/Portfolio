@@ -87,114 +87,149 @@ const LoadingScreen = ({ onLoadingComplete }) => {
         animation: 'matrixGrid 20s linear infinite'
       }} />
 
-      {/* Animated Logo */}
+      {/* Matrix Code Background */}
       <div style={{
-        fontSize: '4rem',
-        fontWeight: 'bold',
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        width: '100%',
+        height: '100%',
+        overflow: 'hidden',
+        pointerEvents: 'none',
+        opacity: 0.3
+      }}>
+        {[...Array(20)].map((_, i) => (
+          <div
+            key={i}
+            style={{
+              position: 'absolute',
+              left: `${Math.random() * 100}%`,
+              top: '-100px',
+              color: '#667eea',
+              fontSize: '14px',
+              fontFamily: 'monospace',
+              animation: `matrixFall ${3 + Math.random() * 4}s linear infinite`,
+              animationDelay: `${Math.random() * 3}s`
+            }}
+          >
+            {['const', 'function', 'return', 'import', 'export', 'class', 'async', 'await', 'let', 'var', 'if', 'else', 'for', 'while', 'try', 'catch', '{', '}', '()', '=>', '===', '!=='][Math.floor(Math.random() * 22)]}
+          </div>
+        ))}
+      </div>
+
+      {/* Modern Logo Animation */}
+      <div style={{
+        fontSize: '3rem',
+        fontWeight: '800',
         marginBottom: '2rem',
-        background: 'linear-gradient(45deg, #667eea, #764ba2, #f093fb)',
+        background: 'linear-gradient(135deg, #667eea, #764ba2, #f093fb)',
         WebkitBackgroundClip: 'text',
         WebkitTextFillColor: 'transparent',
         backgroundSize: '200% 200%',
-        animation: 'logoGlow 3s ease-in-out infinite, gradientShift 4s ease-in-out infinite',
+        animation: 'logoMatrix 2s ease-in-out infinite, gradientShift 3s ease-in-out infinite',
+        letterSpacing: '0.1em',
         textShadow: '0 0 30px rgba(102, 126, 234, 0.5)',
-        letterSpacing: '0.1em'
+        fontFamily: '"Courier New", monospace',
+        textAlign: 'center'
       }}>
-        VP
+        VARSHITH PULLURI
       </div>
 
-      {/* Holographic Ring */}
+      {/* Code Brackets Animation */}
       <div style={{
-        width: '200px',
-        height: '200px',
-        border: '2px solid rgba(102, 126, 234, 0.3)',
-        borderRadius: '50%',
-        position: 'relative',
-        marginBottom: '2rem',
-        animation: 'spin 3s linear infinite'
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: '2rem',
+        marginBottom: '3rem',
+        fontSize: '2rem',
+        fontFamily: 'monospace',
+        color: '#667eea'
       }}>
+        <span style={{ animation: 'bracketPulse 2s ease-in-out infinite' }}>{`{`}</span>
         <div style={{
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          width: '150px',
-          height: '150px',
-          border: '1px solid rgba(118, 75, 162, 0.4)',
-          borderRadius: '50%',
-          animation: 'spin 2s linear infinite reverse'
+          display: 'flex',
+          gap: '0.5rem'
         }}>
-          <div style={{
-            position: 'absolute',
-            top: '50%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-            width: '100px',
-            height: '100px',
-            border: '1px solid rgba(240, 147, 251, 0.5)',
-            borderRadius: '50%',
-            animation: 'spin 1s linear infinite'
-          }} />
+          {[...Array(3)].map((_, i) => (
+            <div
+              key={i}
+              style={{
+                width: '8px',
+                height: '8px',
+                background: '#667eea',
+                borderRadius: '50%',
+                animation: `codeDot 1.5s ease-in-out infinite`,
+                animationDelay: `${i * 0.3}s`
+              }}
+            />
+          ))}
         </div>
+        <span style={{ animation: 'bracketPulse 2s ease-in-out infinite 1s' }}>{`}`}</span>
       </div>
 
-      {/* Loading Text */}
+      {/* Professional Loading Text */}
       <div style={{
-        fontSize: '1.4rem',
+        fontSize: '1.2rem',
         marginBottom: '2rem',
         opacity: 0.9,
-        animation: 'textPulse 2s ease-in-out infinite',
+        animation: 'typewriter 2s ease-in-out infinite',
         textAlign: 'center',
-        letterSpacing: '0.05em'
+        letterSpacing: '0.1em',
+        fontFamily: '"Courier New", monospace',
+        color: '#a5b4fc'
       }}>
-        {loadingText}
+        <span style={{ color: '#667eea' }}>$</span> {loadingText}
+        <span style={{ 
+          animation: 'blink 1s infinite',
+          color: '#667eea'
+        }}>_</span>
       </div>
 
-      {/* Progress Bar Container */}
+      {/* Matrix-Style Progress Bar */}
       <div style={{
-        width: '400px',
+        width: '350px',
         height: '6px',
-        background: 'rgba(255, 255, 255, 0.1)',
+        background: 'rgba(102, 126, 234, 0.1)',
         borderRadius: '3px',
         overflow: 'hidden',
         marginBottom: '1rem',
         position: 'relative',
-        boxShadow: 'inset 0 0 10px rgba(0, 0, 0, 0.3)'
+        border: '1px solid rgba(102, 126, 234, 0.2)'
       }}>
-        {/* Progress Fill */}
         <div style={{
           width: `${progress}%`,
           height: '100%',
           background: 'linear-gradient(90deg, #667eea, #764ba2, #f093fb)',
           borderRadius: '3px',
           transition: 'width 0.3s ease-out',
-          boxShadow: '0 0 20px rgba(102, 126, 234, 0.6)',
+          boxShadow: '0 0 15px rgba(102, 126, 234, 0.6)',
           position: 'relative'
         }}>
-          {/* Shimmer Effect */}
           <div style={{
             position: 'absolute',
             top: 0,
-            left: '-100%',
-            width: '100%',
+            right: 0,
+            width: '30px',
             height: '100%',
-            background: 'linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent)',
-            animation: 'shimmer 2s ease-in-out infinite'
+            background: 'linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent)',
+            animation: progress < 100 ? 'matrixShimmer 2s ease-in-out infinite' : 'none'
           }} />
         </div>
       </div>
 
       {/* Progress Percentage */}
       <div style={{
-        fontSize: '1.1rem',
-        opacity: 0.8,
-        fontFamily: 'monospace',
-        letterSpacing: '0.1em'
+        fontSize: '1rem',
+        opacity: 0.7,
+        fontFamily: '"Courier New", monospace',
+        letterSpacing: '0.1em',
+        color: '#a5b4fc'
       }}>
-        {Math.round(progress)}%
+        [{Math.round(progress)}%] Loading...
       </div>
 
-      {/* Floating Code Particles */}
+      {/* Floating Code Elements */}
       <div style={{
         position: 'absolute',
         width: '100%',
@@ -202,29 +237,52 @@ const LoadingScreen = ({ onLoadingComplete }) => {
         overflow: 'hidden',
         pointerEvents: 'none'
       }}>
-        {[...Array(15)].map((_, i) => (
+        {[...Array(8)].map((_, i) => (
           <div
             key={i}
             style={{
               position: 'absolute',
-              color: 'rgba(102, 126, 234, 0.4)',
+              color: 'rgba(102, 126, 234, 0.3)',
               fontSize: '12px',
               fontFamily: 'monospace',
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
-              animation: `codeFloat ${4 + Math.random() * 6}s ease-in-out infinite`,
-              animationDelay: `${Math.random() * 3}s`
+              animation: `codeFloat ${4 + Math.random() * 4}s ease-in-out infinite`,
+              animationDelay: `${Math.random() * 2}s`
             }}
           >
-            {['01', '10', '11', '00', 'VP', '{}', '[]', '<>', '//', '**'][Math.floor(Math.random() * 10)]}
+            {['console.log()', 'npm install', 'git commit', 'function()', 'const x =', 'return true', '// TODO', '/* VP */', 'async/await', 'import React'][Math.floor(Math.random() * 10)]}
           </div>
         ))}
       </div>
 
       <style>{`
-        @keyframes logoGlow {
-          0%, 100% { transform: scale(1); filter: brightness(1); }
-          50% { transform: scale(1.05); filter: brightness(1.2); }
+        @keyframes matrixFall {
+          0% { 
+            transform: translateY(-100px); 
+            opacity: 0; 
+          }
+          10% { 
+            opacity: 1; 
+          }
+          90% { 
+            opacity: 1; 
+          }
+          100% { 
+            transform: translateY(calc(100vh + 100px)); 
+            opacity: 0; 
+          }
+        }
+        
+        @keyframes logoMatrix {
+          0%, 100% { 
+            transform: scale(1) rotateY(0deg); 
+            filter: brightness(1); 
+          }
+          50% { 
+            transform: scale(1.05) rotateY(5deg); 
+            filter: brightness(1.2); 
+          }
         }
         
         @keyframes gradientShift {
@@ -233,31 +291,60 @@ const LoadingScreen = ({ onLoadingComplete }) => {
           100% { background-position: 0% 50%; }
         }
         
-        @keyframes spin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
+        @keyframes bracketPulse {
+          0%, 100% { 
+            transform: scale(1); 
+            opacity: 0.7; 
+          }
+          50% { 
+            transform: scale(1.2); 
+            opacity: 1; 
+          }
         }
         
-        @keyframes textPulse {
-          0%, 100% { opacity: 0.9; }
-          50% { opacity: 1; }
+        @keyframes codeDot {
+          0%, 100% { 
+            transform: scale(1); 
+            opacity: 0.5; 
+          }
+          50% { 
+            transform: scale(1.5); 
+            opacity: 1; 
+          }
         }
         
-        @keyframes shimmer {
-          0% { left: -100%; }
-          100% { left: 100%; }
+        @keyframes typewriter {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.7; }
+        }
+        
+        @keyframes blink {
+          0%, 50% { opacity: 1; }
+          51%, 100% { opacity: 0; }
+        }
+        
+        @keyframes matrixShimmer {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(350px); }
         }
         
         @keyframes codeFloat {
-          0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.2; }
-          25% { transform: translateY(-20px) rotate(90deg); opacity: 0.6; }
-          50% { transform: translateY(-40px) rotate(180deg); opacity: 0.8; }
-          75% { transform: translateY(-20px) rotate(270deg); opacity: 0.6; }
-        }
-        
-        @keyframes matrixGrid {
-          0% { transform: translate(0, 0); }
-          100% { transform: translate(100px, 100px); }
+          0%, 100% { 
+            transform: translateY(0px) rotate(0deg); 
+            opacity: 0.3; 
+          }
+          25% { 
+            transform: translateY(-15px) rotate(5deg); 
+            opacity: 0.7; 
+          }
+          50% { 
+            transform: translateY(-30px) rotate(-5deg); 
+            opacity: 1; 
+          }
+          75% { 
+            transform: translateY(-15px) rotate(3deg); 
+            opacity: 0.7; 
+          }
         }
       `}</style>
     </div>

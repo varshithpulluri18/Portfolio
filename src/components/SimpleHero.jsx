@@ -107,9 +107,10 @@ const SimpleHero = ({ theme }) => {
               lineHeight: '1',
               letterSpacing: '0.1em',
               color: isDark ? 'rgba(241, 245, 249, 0.7)' : 'rgba(30, 41, 59, 0.7)',
-              textTransform: 'uppercase'
+              textTransform: 'uppercase',
+              opacity: 0.6
             }}>
-              Full Stack
+              &nbsp;
             </div>
           </div>
 
@@ -195,9 +196,10 @@ const SimpleHero = ({ theme }) => {
               lineHeight: '1',
               letterSpacing: '0.1em',
               color: isDark ? 'rgba(241, 245, 249, 0.7)' : 'rgba(30, 41, 59, 0.7)',
-              textTransform: 'uppercase'
+              textTransform: 'uppercase',
+              opacity: 0.6
             }}>
-              Developer
+              &nbsp;
             </div>
           </div>
         </div>
@@ -256,7 +258,9 @@ const SimpleHero = ({ theme }) => {
                   fontWeight: '600',
                   fontSize: '0.9rem',
                   transition: 'all 0.3s ease',
-                  display: 'inline-block',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
                   boxShadow: '0 8px 20px rgba(102, 126, 234, 0.3)'
                 }}
                 onMouseOver={(e) => {
@@ -268,8 +272,42 @@ const SimpleHero = ({ theme }) => {
                   e.target.style.boxShadow = '0 8px 20px rgba(102, 126, 234, 0.3)'
                 }}
               >
-                View My Work
+                <span>🚀</span> View My Work
               </a>
+              
+              <a 
+                href="/Pulluri_Varshith_Resume.pdf"
+                download="Pulluri_Varshith_Resume.pdf"
+                style={{
+                  padding: '12px 24px',
+                  background: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)',
+                  color: isDark ? '#f1f5f9' : '#1e293b',
+                  textDecoration: 'none',
+                  borderRadius: '25px',
+                  border: `2px solid ${isDark ? '#667eea' : '#764ba2'}`,
+                  fontWeight: '600',
+                  fontSize: '0.9rem',
+                  transition: 'all 0.3s ease',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem'
+                }}
+                onMouseOver={(e) => {
+                  e.target.style.background = 'linear-gradient(135deg, #667eea, #764ba2)'
+                  e.target.style.color = 'white'
+                  e.target.style.transform = 'translateY(-2px) scale(1.05)'
+                  e.target.style.border = '2px solid transparent'
+                }}
+                onMouseOut={(e) => {
+                  e.target.style.background = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)'
+                  e.target.style.color = isDark ? '#f1f5f9' : '#1e293b'
+                  e.target.style.transform = 'translateY(0) scale(1)'
+                  e.target.style.border = `2px solid ${isDark ? '#667eea' : '#764ba2'}`
+                }}
+              >
+                <span>📄</span> Download Resume
+              </a>
+              
               <a 
                 href="#contact"
                 style={{
@@ -282,7 +320,9 @@ const SimpleHero = ({ theme }) => {
                   fontWeight: '600',
                   fontSize: '0.9rem',
                   transition: 'all 0.3s ease',
-                  display: 'inline-block'
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem'
                 }}
                 onMouseOver={(e) => {
                   e.target.style.background = 'linear-gradient(135deg, #667eea, #764ba2)'
@@ -295,7 +335,7 @@ const SimpleHero = ({ theme }) => {
                   e.target.style.transform = 'translateY(0) scale(1)'
                 }}
               >
-                Get In Touch
+                <span>💬</span> Get In Touch
               </a>
             </div>
           </div>
